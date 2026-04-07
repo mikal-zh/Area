@@ -1,0 +1,172 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum OauthProviders {
+  GOOGLE
+  GITHUB
+  DISCORD
+  TWITCH
+  REDDIT
+  CALENDLY
+  DROPBOX
+  FIGMA
+  LINKEDIN
+  SLACK
+  SPOTIFY
+  STRAVA
+  UNSPLASH
+  TODOIST
+}
+
+enum TriggerType {
+  CRON
+  WEBHOOK
+}
+
+model OauthData {
+  id              Int                 @id @default(autoincrement())
+  provider        OauthProviders
+  accessToken     String
+  refreshToken    String?
+  scope           String[]
+  expiresAt       DateTime?
+  tokenType       String
+  userId          Int
+  user            User                @relation(fields: [userId], references: [id])
+
+  @@unique([userId, provider])
+}
+
+model Action {
+  id              Int                 @id @default(autoincrement())
+  name            String              @unique
+  displayName     String
+  description     String
+  parameters      Json
+  scope           String[]
+  triggerType     TriggerType
+  serviceId       Int
+  service         Service             @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  areas           Area[]
+  userAreas       UserArea[]
+}
+
+model Reaction {
+  id              Int                 @id @default(autoincrement())
+  name            String              @unique
+  displayName     String
+  description     String
+  parameters      Json
+  scope           String[]
+  serviceId       Int
+  service         Service             @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  areas           Area[]
+  userAreaReactions UserAreaReaction[]
+}
+
+model Service {
+  id              Int                 @id @default(autoincrement())
+  name            String              @unique
+  icon            String?             // URL to icon from Amazon S3
+  color           String?             // Hex color code like #FFFFFF
+  requiresOAuth   Boolean             @default(true) // Services like Timer, Weather, SMS don't need OAuth
+  action          Action[]
+  reaction        Reaction[]
+  data            ServiceData[]
+}
+
+model ServiceData {
+  id              Int                 @id @default(autoincrement())
+  provider        OauthProviders
+  providerUserId  String
+  accessToken     String
+  refreshToken    String?
+  scope           String[]
+  expiresAt       DateTime?
+  tokenType       String
+  serviceId       Int
+  service         Service             @relation(fields: [serviceId], references: [id])
+  userId          Int
+  user            User                @relation(fields: [userId], references: [id])
+
+  @@unique([userId, provider])
+}
+
+model User {
+  id              Int                 @id @default(autoincrement())
+  email           String              @unique
+  password        String?
+  oauth           OauthData[]
+  service         ServiceData[]
+  userArea        UserArea[]
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+}
+
+model Area {
+  id              Int                 @id @default(autoincrement())
+  name            String?
+  description     String?
+  actionId        Int
+  action          Action              @relation(fields: [actionId], references: [id])
+  reactionId      Int
+  reaction        Reaction            @relation(fields: [reactionId], references: [id])
+  nb_users        Int                 @default(0)
+  isTemplate      Boolean             @default(false)
+
+  @@unique([actionId, reactionId])
+}
+
+model UserArea {
+  id              Int                 @id @default(autoincrement())
+  name            String
+  description     String?
+  actionId        Int
+  action          Action              @relation(fields: [actionId], references: [id])
+  userId          Int
+  user            User                @relation(fields: [userId], references: [id])
+  webhook         Webhook?
+  active          Boolean             @default(true)
+  actionConfig    Json?
+  reactions       UserAreaReaction[]
+  lastTriggered   DateTime?
+  triggerCount    Int                 @default(0)
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+  errorLog        String?
+}
+
+model UserAreaReaction {
+  id              Int                 @id @default(autoincrement())
+  userAreaId      Int
+  userArea        UserArea            @relation(fields: [userAreaId], references: [id], onDelete: Cascade)
+  reactionId      Int
+  reaction        Reaction            @relation(fields: [reactionId], references: [id])
+  reactionConfig  Json?
+  order           Int                 @default(0)
+  createdAt       DateTime            @default(now())
+}
+
+model Webhook {
+  id              Int                 @id @default(autoincrement())
+  provider        OauthProviders
+  serviceName     String
+  webhookId       String
+  resourceId      String?
+  userAreaId      Int                 @unique
+  userArea        UserArea            @relation(fields: [userAreaId], references: [id])
+  event           String?
+  metadata        Json?
+  ttl             Int?
+  expiresAt       DateTime?
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+
+  @@unique([provider, webhookId])
+}

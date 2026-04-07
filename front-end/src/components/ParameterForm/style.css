@@ -1,0 +1,70 @@
+.ParameterFormContainer {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: #f9fafb;
+    border-radius: 8px;
+}
+
+.ParameterFormTitle {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.ParameterField {
+    margin-bottom: 1rem;
+}
+
+.ParameterLabel {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 0.5rem;
+}
+
+.RequiredStar {
+    color: red;
+    margin-left: 0.25rem;
+}
+
+.ParameterDescription {
+    font-size: 0.8rem;
+    color: #6b7280;
+    margin-bottom: 0.5rem;
+    margin-top: 0;
+}
+
+.ParameterInput,
+.ParameterSelect {
+    width: 100%;
+    padding: 0.5rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    transition: border-color 0.2s;
+}
+
+.ParameterInput:focus,
+.ParameterSelect:focus {
+    outline: none;
+    border-color: inherit;
+}
+
+.ParameterCheckbox {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ParameterCheckbox input[type="checkbox"] {
+    width: 1.2rem;
+    height: 1.2rem;
+    cursor: pointer;
+}
+
+.ParameterCheckbox label {
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #374151;
+}

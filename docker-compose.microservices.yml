@@ -1,0 +1,72 @@
+services:
+  api-gateway:
+    image: nginx:alpine
+    ports:
+      - "8090:80"
+    volumes:
+      - ./.infra/microservices/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - auth-service
+      - area-service
+      - webhook-service
+    networks:
+      - edge
+      - internal
+
+  # POC service mocks to demonstrate separation and routing.
+  auth-service:
+    image: ealen/echo-server:latest
+    environment:
+      PORT: 8080
+      NAME: auth-service
+      ENABLE__REQUEST: true
+    networks:
+      - internal
+
+  area-service:
+    image: ealen/echo-server:latest
+    environment:
+      PORT: 8080
+      NAME: area-service
+      ENABLE__REQUEST: true
+    networks:
+      - internal
+
+  webhook-service:
+    image: ealen/echo-server:latest
+    environment:
+      PORT: 8080
+      NAME: webhook-service
+      ENABLE__REQUEST: true
+    networks:
+      - internal
+
+  postgres-auth:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: auth_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    volumes:
+      - postgres_auth_data:/var/lib/postgresql/data
+    networks:
+      - internal
+
+  postgres-area:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: area_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    volumes:
+      - postgres_area_data:/var/lib/postgresql/data
+    networks:
+      - internal
+
+networks:
+  edge:
+  internal:
+
+volumes:
+  postgres_auth_data:
+  postgres_area_data:

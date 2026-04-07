@@ -1,0 +1,53 @@
+# Build artifacts
+build/
+.dart_tool/
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Flutter/Dart related
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+
+# Logs
+*.log
+
+# Git
+.git/
+.gitignore
+
+# Test files
+test/
+coverage/
+
+# Documentation
+README.md
+*.md
+
+# Analysis options
+analysis_options.yaml
+
+.git
+.gitignore
+.gradle
+build/
+.dart_tool
+.flutter-plugins
+.packages
+node_modules
+*.log

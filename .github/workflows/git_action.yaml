@@ -1,0 +1,283 @@
+name: GitHub Action AREA
+run-name: ${{ github.actor }} is ${{ github.event_name }}ing on the ${{ github.ref_name }} branch ✘
+
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore:
+      - 'ga-i/*'
+  pull_request:
+    branches-ignore:
+      - 'ga-i/*'
+
+env:
+  MIRROR_REPO: EpitechPGE3-2025/G-DEV-500-PAR-5-1-area-3
+  MAX_SIZE: 30000
+  FIRST_NAME: Mikanlover
+  FIRST_AT: '484122211666493441'
+  SECOND_NAME: Aescyruii
+  SECOND_AT: '495226024804745216'
+  THIRD_NAME: VepTuX
+  THIRD_AT: '386293101615906819'
+  FOURTH_NAME: mikal-zh
+  FOURTH_AT: '691650094222671962'
+  FIFTH_NAME: NguDavid
+  FIFTH_AT: '1005748842932752404'
+  SUCCESS_IMAGE: https://i.pinimg.com/originals/88/14/9b/88149b0400750578f4d07d9bc3fb0fee.gif
+  FAIL_IMAGE: https://64.media.tumblr.com/87d3702b0dc39e947ffbbe51435a41ef/f28a0a936a81955b-36/s640x960/672813b12800aaf550675262bfeda378cfb8c343.gif
+
+
+# Comment section
+# ssh key to set as secret: GIT_SSH_PRIVATE_KEY
+# webhhok link to set as secret: DISCORD_WEBHOOK
+# custom image to set with a image link you want it
+
+
+jobs:
+  extract_stats:
+    runs-on: ubuntu-latest
+    outputs:
+      additions: ${{ steps.stats.outputs.additions }}
+      deletions: ${{ steps.stats.outputs.deletions }}
+      total: ${{ steps.stats.outputs.total }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Extract commit stats
+        id: stats
+        run: |
+          # Get the list of commits in this push
+          if [ "${{ github.event.before }}" == "0000000000000000000000000000000000000000" ]; then
+            # First commit to branch
+            COMMITS="${{ github.sha }}"
+          else
+            COMMITS="${{ github.event.before }}..${{ github.sha }}"
+          fi
+
+          # Get additions and deletions
+          STATS=$(git diff --shortstat $COMMITS)
+
+          # Parse the output
+          ADDITIONS=$(echo $STATS | grep -oP '\d+(?= insertion)' || echo "0")
+          DELETIONS=$(echo $STATS | grep -oP '\d+(?= deletion)' || echo "0")
+          TOTAL=$((ADDITIONS + DELETIONS))
+
+          # Set outputs
+          echo "additions=$ADDITIONS" >> $GITHUB_OUTPUT
+          echo "deletions=$DELETIONS" >> $GITHUB_OUTPUT
+          echo "total=$TOTAL" >> $GITHUB_OUTPUT
+
+          # Output to console
+          echo "Lines added: $ADDITIONS"
+          echo "Lines deleted: $DELETIONS"
+          echo "Total lines changed: $TOTAL"
+
+  check_commit:
+    runs-on: ubuntu-latest
+    if: ${{ github.repository_owner != 'EpitechPGE3-2025' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check conventional commits
+        id: check-commits
+        uses: webiny/action-conventional-commits@v1.2.0
+      - name: Create failed task
+        run: |
+          if [ "${{ steps.check-commits.outcome }}" == "failure" ]; then
+            echo -n "**Commit** standard not respected !" > failed_task.txt
+          else
+            touch failed_task.txt
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: failed_task
+          path: failed_task.txt
+          overwrite: true
+
+  check_repository_size:
+    needs: check_commit
+    runs-on: ubuntu-latest
+    container: epitechcontent/epitest-docker
+    env:
+      EXIT: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: failed_task
+      - name: Check size
+        run: |
+          SIZE=$(du -s --exclude=.git | awk '{print $1}')
+          if [ $SIZE -gt $MAX_SIZE ]; then
+            echo "::error title=Repo size over $MAX_SIZE"B" !::🚫 Actual: $SIZE"B""
+            echo -ne "Repository **size** excess ! " >> failed_task.txt
+            echo "EXIT=true" >> $GITHUB_ENV
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: repository_size_errors
+          path: failed_task.txt
+          overwrite: true
+      - run: if [ $EXIT == true ]; then exit 1; fi
+
+  check_coding_style:
+    needs: check_commit
+    runs-on: ubuntu-latest
+    container: ghcr.io/epitech/coding-style-checker:latest
+    env:
+      EXIT: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: failed_task
+      - name: Coding style
+        run: check.sh $(pwd) $(pwd)
+      - name: Display coding style errors
+        run: |
+          NB_ERRORS=$(cat coding-style-reports.log | wc -l)
+          if [ $NB_ERRORS -ge 1 ]; then
+            while IFS= read -r line
+              do
+                FILE=$(echo $line | cut -d ':' -f 1)
+                LINE=$(echo $line | cut -d ':' -f 2)
+                TYPE=$(echo $line | cut -d ':' -f 3)
+                ERROR=$(echo $line | cut -d ':' -f 4)
+              echo "::error file=$FILE,line=$LINE,title=$ERROR coding style error::❌ $TYPE"
+            done < coding-style-reports.log
+              echo "::error title=Coding style errors !::🚫 $NB_ERRORS errors"
+              echo -ne "Coding **style** errors ! " >> failed_task.txt
+              echo "EXIT=true" >> $GITHUB_ENV
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coding_style_errors
+          path: failed_task.txt
+          overwrite: true
+      - run: if [ $EXIT == true ]; then exit 1; fi
+
+  all_errors:
+    needs: [check_repository_size, check_coding_style]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download repository size errors
+        uses: actions/download-artifact@v4
+        with:
+          name: repository_size_errors
+          path: repository_size_errors/
+      - name: Download coding style errors
+        uses: actions/download-artifact@v4
+        with:
+          name: coding_style_errors
+          path: coding_style_errors/
+      - name: Combine artifacts
+        run: |
+          touch combined_errors.txt
+          # Append each downloaded error file if it exists
+          for dir in repository_size_errors coding_style_errors code_compile_errors; do
+            if [ -f "$dir/failed_task.txt" ]; then
+              cat "$dir/failed_task.txt" >> combined_errors.txt
+            fi
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: failed_task
+          path: combined_errors.txt
+          overwrite: true
+
+  webhook_request_done:
+    runs-on: ubuntu-latest
+    needs: [extract_stats, all_errors]
+    if: ${{ success() }}
+    steps:
+        - uses: actions/checkout@v4
+        - name: Send a request to webhook
+          run: |
+            HASH=$(git rev-parse --short "$GITHUB_SHA")
+            RESPONSE=$(curl -H "Content-Type: application/json" -X POST -d "{
+              \"username\": \"${{ github.event.head_commit.message }}\",
+              \"content\": \"\",
+              \"embeds\": [{
+                  \"type\": \"rich\",
+                  \"description\": \"${{ github.event_name }}ed on **${{ github.ref_name }}**\n\n**Stats:**\n✅ Additions: \`${{ needs.extract_stats.outputs.additions }}\`\n❌ Deletions: \`${{ needs.extract_stats.outputs.deletions }}\`\n📊 Total: \`${{ needs.extract_stats.outputs.total }}\`\",
+                  \"color\": 65280,
+                  \"thumbnail\": {
+                    \"url\": \"$SUCCESS_IMAGE\"
+                  },
+                  \"author\": {
+                    \"name\": \"${{ github.actor }}\",
+                    \"url\": \"https://github.com/${{ github.actor }}\",
+                    \"icon_url\": \"https://avatars.githubusercontent.com/u/${{ github.actor_id }}?v=4\"
+                  },
+                  \"footer\": {
+                    \"text\": \"commit hash: $HASH\"
+                  }
+              }]
+              }" ${{ secrets.DISCORD_WEBHOOK_SUCCESS }})
+              echo "Webhook server response: $RESPONSE"
+
+  webhook_request_failed:
+    runs-on: ubuntu-latest
+    needs: [extract_stats, check_commit, check_repository_size, check_coding_style, all_errors]
+    if: ${{ failure() }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: failed_task
+      - name: Choose mention
+        run: |
+          if [ ${{ github.actor }} == $FIRST_NAME ]; then
+            MENTION="<@$FIRST_AT>"
+          elif [ ${{ github.actor }} == $SECOND_NAME ]; then
+            MENTION="<@$SECOND_AT>"
+          elif [ ${{ github.actor }} == $THIRD_NAME ]; then
+            MENTION="<@$THIRD_AT>"
+          elif [ ${{ github.actor }} == $FOURTH_NAME ]; then
+            MENTION="<@$FOURTH_AT>"
+          elif [ ${{ github.actor }} == $FIFTH_NAME ]; then
+            MENTION="<@$FIFTH_AT>"
+          else
+            MENTION=@everyone
+          fi
+          echo "MENTION=$MENTION" >> $GITHUB_ENV
+      - name: Send failure webhook
+        run: |
+          echo -ne "\n" >> failed_task.txt
+          FAILED_TASK=$(cat failed_task.txt)
+          HASH=$(git rev-parse --short "$GITHUB_SHA")
+          RESPONSE=$(curl -H "Content-Type: application/json" -X POST -d "{
+            \"username\": \"${{ github.event.head_commit.message }}\",
+            \"content\": \"$MENTION\",
+            \"embeds\": [{
+                \"type\": \"rich\",
+                \"title\": \"$FAILED_TASK\",
+                \"description\": \"failed to ${{ github.event_name }} on **${{ github.ref_name }}**\n\n**Stats:**\n✅ Addition: \`${{ needs.extract_stats.outputs.additions }}\`\n❌ Deletion: \`${{ needs.extract_stats.outputs.deletions }}\`\n📊 Total: \`${{ needs.extract_stats.outputs.total }}\`\",
+                \"color\": 16711680,
+                \"thumbnail\": {
+                  \"url\": \"$FAIL_IMAGE\"
+                },
+                \"footer\": {
+                  \"text\": \"commit hash: $HASH\"
+                },
+                \"author\": {
+                  \"name\": \"${{ github.actor }}\",
+                  \"url\": \"https://github.com/${{ github.actor }}\",
+                  \"icon_url\": \"https://avatars.githubusercontent.com/u/${{ github.actor_id }}?v=4\"
+                },
+                \"url\": \"https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}\"
+              }]
+            }" ${{ secrets.DISCORD_WEBHOOK_FAIL }})
+            echo "Webhook server response: $RESPONSE"
+
+  push_to_mirror:
+    needs: webhook_request_done
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pixta-dev/repository-mirroring-action@v1
+        with:
+          target_repo_url: git@github.com:${{ env.MIRROR_REPO }}.git
+          ssh_private_key: ${{ secrets.GIT_SSH_PRIVATE_KEY }}

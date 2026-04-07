@@ -1,0 +1,81 @@
+services:
+  client-web:
+    build:
+      context: ./front-end
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    ports:
+      - "8081:8081"
+    networks:
+      - web-tier
+    depends_on:
+      - ngrok
+      - server
+      # - client-mobile
+    restart: always
+    # volumes:
+    #   - mobile_apk:/web/public/apk
+
+  # client-mobile:
+  #   build:
+  #     context: ./mobile_area
+  #     dockerfile: Dockerfile
+  #   volumes:
+  #     - mobile_apk:/web/public/apk
+  #   restart: always
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    ports:
+      - "8080:8080"
+    networks:
+      - web-tier
+      - prisma-network
+    depends_on:
+      postgres_db:
+        condition: service_healthy
+    restart: always
+
+  ngrok:
+    image: ngrok/ngrok:latest
+    command: http --url=${NGROK_DOMAIN} server:8080
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN}
+    networks:
+      - web-tier
+
+  postgres_db:
+    image: postgres:17-alpine
+    restart: always
+    container_name: postgres_db
+    environment:
+      POSTGRES_DB: area_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    networks:
+      - prisma-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d area_db"]
+      interval: 5s
+      timeout: 2s
+      retries: 20
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    command: postgres -c listen_addresses='*'
+
+networks:
+  prisma-network:
+
+  web-tier:
+
+volumes:
+  postgres_data:
+
+  mobile_apk:

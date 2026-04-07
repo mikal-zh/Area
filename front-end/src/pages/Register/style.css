@@ -1,0 +1,179 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;    
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-style: none;
+    font-weight: 700;
+}
+
+.register-page {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #333333;
+}
+
+.register-container {
+    background-color: rgba(255, 255, 255, 1);
+    border-radius: 45px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.register-title {
+    margin-bottom: 1.5rem;
+    font-size: 3rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.register-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    border: 3px solid #ccc;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.register-input:hover {
+    border: 3px solid #000;
+    outline: none;
+}
+
+.register-button {
+    width: 100%;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 12px;
+    background-color: #000;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-weight: 900;
+}
+
+.register-button:hover {
+    background-color: #222;
+}
+
+.register-separator {
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    color: #888;
+    text-align: center;
+}
+
+.social-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.social-button {
+    flex: 1 1 calc(50% - 1rem);
+    min-width: 100px;
+    padding: 0.6rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    color: white;
+}
+
+.google {
+    background-color: #DB4437;
+}
+
+.discord {
+    background-color: #7289DA;
+}
+
+.twitch {
+    background-color: #9146FF;
+}
+
+.github {
+    background-color: #111111;
+}
+
+.reddit {
+    background-color: #FF4500;
+}
+
+.google:hover {
+    background-color: #b3362b;
+}
+
+.discord:hover {
+    background-color: #5b6eae;
+}
+
+.twitch:hover {
+    background-color: #772ce8;
+}
+
+.github:hover {
+    background-color: #333;
+}
+
+.reddit:hover {
+    background-color: #cc3700;
+}
+
+.register-text {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #555;
+    text-align: center;
+}
+
+.signin-button {
+    background: none;
+    border: none;
+    color: #007bff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    padding: 0;
+}
+
+.register-button:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .register-container {
+        padding: 1.5rem;
+        border-radius: 45px;
+    }
+
+    .register-title {
+        font-size: 1.5rem;
+    }
+
+    .register-input,
+    .register-button {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+    }
+
+    .social-button {
+        flex: 1 1 100%;
+    }
+}

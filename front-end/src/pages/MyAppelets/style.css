@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap');
+
+.ServicePage {
+  min-height: 100vh;
+  background: #f9fafb;
+  font-family: "Inter", sans-serif;
+  font-style: normal;
+  font-optical-sizing: auto;
+  display: flex;
+  flex-direction: column;
+  color: #111827;
+}
+
+.ServiceHeader {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 60px 18px 40px 18px;
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+  color: #fff;
+  min-height: 280px;
+  background: linear-gradient(145deg, #6C63FF, #4A42CC);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.BackBtn {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  transition: all 0.25s ease;
+}
+
+.BackBtn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(1.08);
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.2);
+}
+
+.BackBtn:active {
+  transform: scale(0.95);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.HeaderCenter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-top: 60px;
+  text-align: center;
+}
+
+.ServiceTitle {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #fff;
+  margin: 0;
+}
+
+.ServiceHeader p {
+  font-size: 1.2rem;
+  max-width: 700px;
+  opacity: 0.9;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.ServiceBody {
+  flex: 1;
+  padding: 3rem 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.ActionsCard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+  gap: 24px;
+  justify-content: center;
+  justify-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1024px) {
+  .ServiceTitle {
+    font-size: 2.5rem;
+  }
+  .ServiceHeader p {
+    font-size: 1rem;
+  }
+  .ActionsCard {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .ServiceHeader {
+    padding: 50px 16px 30px 16px;
+  }
+  .HeaderCenter {
+    gap: 16px;
+  }
+  .ServiceTitle {
+    font-size: 2rem;
+  }
+  .ActionsCard {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .BackBtn {
+    top: 12px;
+    left: 12px;
+    padding: 8px 10px;
+    font-size: 1.5rem;
+  }
+  .ServiceHeader p {
+    font-size: 0.95rem;
+  }
+  .ServiceTitle {
+    font-size: 1.6rem;
+  }
+}

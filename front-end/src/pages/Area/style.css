@@ -1,0 +1,430 @@
+.AreaPage {
+  min-height: 100vh;
+  background: #f9fafb;
+  font-family: "Inter", sans-serif;
+}
+
+.AreaHeader {
+  position: relative;
+  padding: 60px 20px 30px;
+  text-align: center;
+  color: #fff;
+  border-bottom-left-radius: 18px;
+  border-bottom-right-radius: 18px;
+}
+
+.AreaTitle {
+  font-size: 2.8rem;
+  font-weight: 900;
+  margin: 0;
+}
+
+.AreaSubtitle {
+  font-size: 1.2rem;
+  font-weight: 500;
+  opacity: 0.9;
+  margin-top: 10px;
+}
+
+.BackBtn {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  transition: all 0.25s ease;
+}
+
+.BackBtn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(1.08);
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.2);
+}
+
+.BackBtn:active {
+  transform: scale(0.95);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.AreaBody {
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.AreaSection h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+
+.AreaSection h2 svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.ActionCard {
+  background: #fff;
+  border: 2px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.ServiceInfoFlex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.ServiceInfoGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ServiceInfo h3 {
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: #111827;
+  margin: 0;
+}
+
+.SelectBox {
+  padding: 12px;
+  font-size: 1rem;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.SelectBox:focus {
+  border-color: #6c63ff;
+}
+
+.SelectServiceBtn {
+  background: #000;
+  color: #fff;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+.SelectServiceBtn:hover {
+  transform: scale(1.02);
+  background: #333;
+}
+
+.SelectServiceBtn-neutral {
+  background: #000;
+}
+
+.ChangeServiceBtn {
+  background: #fff;
+  border: 1.5px solid #000;
+  color: #000;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.ChangeServiceBtn:hover {
+  background: #000;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.AreaFooter {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.ConfirmBtn {
+  text-decoration: none;
+  color: #fff;
+  padding: 16px 48px;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 1.4rem;
+  transition: transform 0.2s ease;
+}
+
+.ConfirmBtn:hover {
+  transform: scale(1.05);
+}
+
+.ModalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.ModalContent {
+  background: #fff;
+  padding: 30px;
+  border-radius: 16px;
+  max-width: 700px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.ModalContent h2 {
+  font-weight: 800;
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+}
+
+.SearchInput {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px solid #e5e7eb;
+  font-size: 1rem;
+  margin-bottom: 20px;
+}
+
+.ModalGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 16px;
+}
+
+.ServiceBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border: 2px solid transparent;
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ServiceBtn:hover {
+  border-color: #6c63ff;
+  background: #f3f4f6;
+  transform: scale(1.05);
+}
+
+.ServiceBtn span {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: #111827;
+}
+
+.ConnectionRequiredCard {
+  background: #fff;
+  border: 2px solid currentColor;
+  border-radius: 14px;
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.ConnectionRequiredCard h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.ConnectionRequiredCard p {
+  font-size: 1rem;
+  color: #4b5563;
+  margin: 0;
+  max-width: 400px;
+}
+
+.ConnectServiceBtn {
+  padding: 10px 28px;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.ConnectServiceBtn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+.ConnectionStatusTag {
+  background: #fee2e2;
+  color: #b91c1c;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 2px 6px;
+  margin-top: 4px;
+}
+
+.ModalContent::-webkit-scrollbar {
+  width: 8px;
+}
+
+.ModalContent::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 8px;
+}
+
+.ModalContent::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+.SelectBox:disabled,
+.ConnectServiceBtn:disabled,
+.ConfirmBtn[style*="pointer-events: none"] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.SelectBox option[disabled] {
+  color: #9ca3af;
+}
+
+.SearchInput:focus {
+  border-color: #6c63ff;
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.25);
+}
+
+.ServiceBtn:focus-visible {
+  outline: 3px solid #6c63ff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .AreaHeader {
+    padding: 50px 16px 25px;
+  }
+
+  .AreaTitle {
+    font-size: 2rem;
+  }
+
+  .AreaSection h2 {
+    font-size: 1.4rem;
+  }
+
+  .ServiceInfoGroup h3 {
+    font-size: 1.1rem;
+  }
+
+  .ConnectServiceBtn {
+    padding: 10px 20px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Multiple Reactions Styles */
+.ReactionCard {
+  margin-bottom: 16px;
+}
+
+.ReactionCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.ReactionNumber {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.RemoveReactionBtn {
+  background: #fee2e2;
+  border: none;
+  color: #b91c1c;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.RemoveReactionBtn:hover {
+  background: #fecaca;
+  transform: scale(1.05);
+}
+
+.AddReactionBtn {
+  background: #10B981;
+  color: #fff;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2);
+}
+
+.AddReactionBtn:hover {
+  background: #059669;
+  transform: scale(1.02);
+  box-shadow: 0 6px 14px rgba(16, 185, 129, 0.3);
+}
+
+.AddReactionBtn svg {
+  font-size: 1rem;
+}

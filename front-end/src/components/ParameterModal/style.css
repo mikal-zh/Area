@@ -1,0 +1,98 @@
+.ParameterModalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.ParameterModalContent {
+    background: white;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.ParameterModalHeader {
+    padding: 1.5rem;
+    border-bottom: 2px solid #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ParameterModalHeader h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.ParameterModalClose {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #6b7280;
+    padding: 0.5rem;
+    line-height: 1;
+}
+
+.ParameterModalClose:hover {
+    color: #374151;
+}
+
+.ParameterModalBody {
+    padding: 1.5rem;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.NoParametersMessage {
+    text-align: center;
+    color: #6b7280;
+    padding: 2rem;
+}
+
+.ParameterModalFooter {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+}
+
+.ParameterModalBtnCancel,
+.ParameterModalBtnSave {
+    padding: 0.6rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+}
+
+.ParameterModalBtnCancel {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.ParameterModalBtnCancel:hover {
+    background: #d1d5db;
+}
+
+.ParameterModalBtnSave {
+    color: white;
+}
+
+.ParameterModalBtnSave:hover {
+    opacity: 0.9;
+}

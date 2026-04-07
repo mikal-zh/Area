@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap');
+
+.applet-detail-page-container {
+    min-height: 100vh;
+    background: #f8fafc;
+    font-family: "Inter", sans-serif;
+    color: #1f2937;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.applet-header-banner {
+    width: 100%;
+    padding: 60px 20px 100px 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+.applet-title-section {
+    max-width: 800px;
+}
+
+.applet-title {
+    font-size: 3rem;
+    font-weight: 900;
+    margin: 0;
+    letter-spacing: -1px;
+}
+
+.applet-description {
+    font-size: 1.2rem;
+    font-weight: 500;
+    opacity: 0.9;
+    margin-top: 10px;
+}
+
+.applet-body-content {
+    width: 100%;
+    max-width: 1000px;
+    margin-top: -60px;
+    z-index: 10;
+    padding: 0 20px;
+    box-sizing: border-box;
+    margin-bottom: 80px;
+}
+
+.service-flow-container {
+    background: #fff;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 20px;
+}
+
+.flow-card {
+    flex-basis: 40%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.flow-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 120px;
+    background: #f3f4f6;
+    border-radius: 50%;
+    margin: 15px 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.flow-link:hover {
+    transform: scale(1.05);
+}
+
+.flow-icon {
+    font-size: 3.5rem;
+}
+
+.flow-arrow {
+    font-size: 3rem;
+    color: #4a42cc;
+}
+
+.flow-service-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.flow-status {
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.status-connected {
+    color: #16a34a;
+    background-color: #dcfce7;
+}
+
+.status-disconnected {
+    color: #f97316;
+    background-color: #ffedd5;
+}
+
+.flow-connect-button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s;
+    background-color: #4a42cc;
+    color: white;
+}
+
+.flow-connect-button:hover {
+    background-color: #3b35a6;
+    transform: translateY(-2px);
+}
+
+.applet-activation-section {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.activation-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #1f2937;
+    margin-bottom: 10px;
+}
+
+.activation-info {
+    font-size: 1rem;
+    color: #6b7280;
+    margin-bottom: 25px;
+}
+
+.outline-btn {
+    padding: 20px 48px;
+    background: #000000; 
+    border-radius: 50px;
+    color: #ffffff; 
+    font-size: 1.8rem;
+    text-decoration: none;
+    font-weight: 800;
+    transition: all 0.2s ease;
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-style: none;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+    cursor: pointer;
+    border: none;
+}
+
+.applet-action-btn {
+    padding: 18px 40px; 
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: #000000; 
+    color: #ffffff; 
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+    cursor: pointer;
+    border: none;
+}
+
+.applet-action-btn:hover:not(:disabled) {
+    background: #333333; 
+    transform: scale(1.02);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.applet-action-btn:disabled {
+    background-color: #e5e7eb;
+    color: #9ca3af;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+.outline-btn.large {
+    font-size: 1.5rem;
+    padding: 18px 40px;
+}
+
+.outline-btn:hover:not(.disabled) {
+    background: #333333; 
+    transform: scale(1.02);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.outline-btn.disabled, .outline-btn.active-disabled {
+    background-color: #e5e7eb;
+    color: #9ca3af;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+.outline-btn:active {
+    transform: none;
+}
+
+@media (max-width: 768px) {
+    .service-flow-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .flow-arrow {
+        transform: rotate(90deg);
+        margin: 10px 0;
+    }
+    .flow-card {
+        width: 100%;
+        max-width: 300px;
+        flex-basis: 100%;
+    }
+    .applet-title {
+        font-size: 2rem;
+    }
+    .applet-action-btn, .outline-btn {
+        width: 100%;
+        font-size: 1.2rem;
+        padding: 15px 20px;
+    }
+    .applet-action-btn.large, .outline-btn.large {
+        font-size: 1.2rem;
+        padding: 15px 20px;
+    }
+}
